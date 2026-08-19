@@ -1,0 +1,25 @@
+version: "3.8"
+services:
+  relayhub:
+    build: .
+    image: relayhub:latest
+    container_name: relayhub
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - TZ=Asia/Shanghai
+      - RELAYHUB_DATA_DIR=/data
+      - RELAYHUB_PORT=3000
+      # 首次启动会随机生成管理员密码并打印到日志；如需固定请取消注释：
+      # - RELAYHUB_ADMIN_USER=admin
+      # - RELAYHUB_ADMIN_PASSWORD=changeme
+      # 对外访问地址（用于生成 ccswitch:// 链接，必填才能用一键部署）：
+      - RELAYHUB_PUBLIC_URL=http://localhost:3000
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -1,0 +1,28 @@
+# 依赖
+node_modules
+.pnpm-store
+
+# 构建产物（由 Go embed 嵌入）
+dist
+dist-ssr
+*.tsbuildinfo
+
+# 本地配置
+*.local
+.env.local
+
+# 日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 编辑器
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln

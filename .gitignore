@@ -1,0 +1,39 @@
+# 构建产物
+relayhub
+*.exe
+*.dll
+*.so
+*.dylib
+
+# 前端构建
+web/dist/
+web/node_modules/
+
+# Go
+vendor/
+
+# 本地数据
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.master_key
+.session_secret
+.cc_signing_key
+data/
+/tmp/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.log
+*.tmp
