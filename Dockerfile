@@ -8,6 +8,7 @@ RUN npm run build
 
 # 后端构建
 FROM golang:1.21-alpine AS go-builder
+RUN apk add --no-cache gcc musl-dev
 WORKDIR /app
 COPY go.mod go.sum* ./
 RUN go mod download
