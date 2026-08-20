@@ -4,16 +4,14 @@ services:
     runtime: docker
     region: singapore
     plan: free
-    env:
-      - key: RELAYHUB_PORT
-        value: "10000"
-      - key: RELAYHUB_PUBLIC_URL
-        value: "https://your-render-url.onrender.com"
+    dockerCommand: ./relayhub
+    envVars:
       - key: RELAYHUB_DATA_DIR
         value: "/data"
       - key: RELAYHUB_ADMIN_USER
         value: "admin"
       - key: RELAYHUB_ADMIN_PASSWORD
-        value: "relayhub2026"
+        generateValue: true
     healthCheckPath: /healthz
+    numInstances: 1
     pullRequestPreviewsEnabled: false

@@ -46,7 +46,7 @@ func Load() (*Config, error) {
 	}
 
 	cfg := &Config{
-		HTTPPort:       envOr("RELAYHUB_PORT", "3000"),
+		HTTPPort:       envOr("RELAYHUB_PORT", envOr("PORT", "3000")),
 		DataDir:        dataDir,
 		DBPath:         filepath.Join(dataDir, "relayhub.db"),
 		AdminUser:      envOr("RELAYHUB_ADMIN_USER", "admin"),

@@ -23,8 +23,10 @@ RUN apk add --no-cache ca-certificates tzdata sqlite-libs
 ENV TZ=Asia/Shanghai
 WORKDIR /app
 COPY --from=go-builder /relayhub /app/relayhub
-EXPOSE 3000
 VOLUME ["/data"]
 ENV RELAYHUB_DATA_DIR=/data
+# 默认端口 3000；PaaS 平台（Render / Railway / Fly.io / Koyeb）会注入 $PORT，config 已做兼容
 ENV RELAYHUB_PORT=3000
-ENTRYPOINT ["/app/relayhub"]
+ENV PORT=3000
+EXPOSE 3000
+CMD ["/app/relayhub"]
